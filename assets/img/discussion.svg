@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 208">
+  <title>Illustration of three discussion paths converging</title>
+  <rect width="320" height="208" rx="14" fill="#eff5fa"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M38 48H112C150 48 153 104 190 104H282" stroke="#20766d"/>
+    <path d="M38 104H282" stroke="#2663a5"/>
+    <path d="M38 160H112C150 160 153 104 190 104" stroke="#c47535"/>
+    <path d="M112 160H190" stroke="#c47535" stroke-dasharray="2 10"/>
+  </g>
+  <g fill="#20766d"><circle cx="38" cy="48" r="10"/><circle cx="112" cy="48" r="10"/></g>
+  <g fill="#2663a5"><circle cx="38" cy="104" r="10"/><circle cx="112" cy="104" r="10"/><circle cx="190" cy="104" r="12"/><circle cx="282" cy="104" r="15"/></g>
+  <g fill="#c47535"><circle cx="38" cy="160" r="10"/><circle cx="112" cy="160" r="10"/><circle cx="190" cy="160" r="9" fill="white" stroke="#c47535" stroke-width="3"/></g>
+</svg>
