@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 208">
+  <title>Two judges swap their first and second choices</title>
+  <rect width="320" height="208" rx="14" fill="#f0f5fa"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#284461" text-anchor="middle"><text x="72" y="34">Judge 1</text><text x="248" y="34">Judge 2</text></g>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#28629e" stroke-width="5" d="M72 65L248 117"/>
+    <path stroke="#c47535" stroke-width="5" d="M72 117L248 65"/>
+    <path stroke="#7395a8" stroke-width="5" d="M72 169H248"/>
+    <path stroke="#28629e" stroke-width="26" d="M49 65h46M225 117h46"/>
+    <path stroke="#c47535" stroke-width="26" d="M49 117h46M225 65h46"/>
+    <path stroke="#7395a8" stroke-width="26" d="M49 169h46M225 169h46"/>
+  </g>
+</svg>

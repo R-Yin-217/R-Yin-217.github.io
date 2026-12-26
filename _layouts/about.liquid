@@ -1,114 +1,82 @@
 ---
 layout: default
 ---
+{% assign full_name = site.first_name | append: ' ' | append: site.last_name %}
+{% assign portrait = page.profile.image | prepend: '/assets/img/' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "name": {{ full_name | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ portrait | absolute_url | jsonify }},
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Tokyo" },
+      "sameAs": [
+        "https://github.com/{{ site.data.socials.github_username }}",
+        "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+      ]
+    }
+  }
+</script>
 <div class="post about-page">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-    <nav class="about-profile-links" aria-label="Academic profiles">
-      {% if site.data.socials.scholar_userid %}
-        <a href="https://scholar.google.com/citations?hl=en&amp;user={{ site.data.socials.scholar_userid | escape }}">
-          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Google Scholar</span>
-        </a>
-      {% endif %}
-      {% if site.data.socials.github_username %}
-        <a href="https://github.com/{{ site.data.socials.github_username | escape }}">
-          <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
-        </a>
-      {% endif %}
-    </nav>
-  </header>
-
   <article>
-    {% assign about_sections = content | split: '<!-- research-section -->' %}
-    <div class="about-intro">
-      <section class="about-intro-copy" aria-labelledby="about-me">
-        {{ about_sections | first }}
-      </section>
-      {% if page.profile %}
-        <aside class="profile" aria-label="Profile and contact">
-          {% if page.profile.image %}
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            {% if page.profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-            {% endif %}
-            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-            {%
-              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-              cache_bust=true
-            %}
-          {% endif %}
-          {% if page.profile.more_info %}
-            <div class="more-info">{{ page.profile.more_info }}</div>
-          {% endif %}
-        </aside>
-      {% endif %}
-    </div>
+    <header class="bio">
+      <div class="identity">
+        <h1>{{ full_name }}</h1>
+        <nav aria-label="Contact and academic profiles">
+          <a href="mailto:{{ site.data.socials.email }}">Email</a>
+          <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+          <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+          <a href="{{ site.data.socials.cv_pdf | relative_url }}">CV (PDF)</a>
+        </nav>
+      </div>
+      <div class="bio-photo">
+        {% include figure.liquid path=portrait alt=full_name loading="eager" sizes="(max-width: 660px) 84px, 210px" %}
+        <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email | replace: '@', ' [at] ' }}</a>
+      </div>
+      <div class="bio-copy">{{ content }}</div>
+    </header>
 
-    {% if about_sections.size > 1 %}
-      <section class="about-section about-research" aria-labelledby="research-interests">
-        {% for section in about_sections offset: 1 %}
-          {{ section }}
-        {% endfor %}
+    {% if page.announcements.enabled %}
+      <section class="home-section" aria-labelledby="news-heading">
+        <div class="section-heading">
+          <h2 id="news-heading">News</h2>
+          <a href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
+        </div>
+        {% include milestones.liquid limit=page.announcements.limit %}
       </section>
     {% endif %}
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <section class="about-section" aria-labelledby="news-heading">
-        <h2 id="news-heading">
-          <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-        </h2>
-        {% include news.liquid limit=true %}
-      </section>
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <section class="about-section" aria-labelledby="latest-posts-heading">
-        <h2 id="latest-posts-heading">
-          <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-      </section>
-    {% endif %}
-
-    <!-- Selected papers -->
     {% if page.selected_papers %}
-      <section class="about-section" aria-labelledby="selected-publications-heading">
-        <h2 id="selected-publications-heading">
-          <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-        </h2>
+      <section class="home-section" aria-labelledby="papers-heading">
+        <div class="section-heading">
+          <h2 id="papers-heading">Selected papers</h2>
+          <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+        </div>
         {% include selected_papers.liquid %}
       </section>
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+    <section class="home-section" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <h2 id="projects-heading">Ongoing research</h2>
+        <a href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
       </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% if site.plugins contains 'al_newsletter' %}
-        {% include plugins/al_newsletter_form_center_margin.liquid %}
-      {% else %}
-        {% include newsletter.liquid center=true %}
-      {% endif %}
-    {% endif %}
+      {% assign ongoing = site.projects | where: 'ongoing', true | sort: 'importance' %}
+      <div class="ongoing">
+        {% for project in ongoing %}
+          <div>
+            <p class="affiliation">{{ project.subtitle | escape }}</p>
+            <h3>
+              <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+            </h3>
+            <p>{{ project.description | escape }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
   </article>
 </div>

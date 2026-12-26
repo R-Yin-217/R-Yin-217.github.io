@@ -1,0 +1,16 @@
+{% assign events = site.news | sort: 'date' | reverse %}
+{% assign count = include.limit | default: events.size %}
+<ol class="milestones">
+  {% for item in events limit: count %}
+    <li>
+      <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+      <span class="event-type event-{{ item.kind | slugify }}">
+        {%- if item.emoji -%}
+          <span class="event-emoji" aria-hidden="true">{{ item.emoji | escape }}</span>
+        {%- endif %}
+        {{ item.kind | escape }}
+      </span>
+      <div>{{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+    </li>
+  {% endfor %}
+</ol>

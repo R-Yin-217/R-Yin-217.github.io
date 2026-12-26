@@ -2,50 +2,18 @@
 layout: about
 title: About
 permalink: /
-subtitle: 
-
 profile:
-  align: right
   image: ren_pic.jpg
-  image_circular: true # crops the image to make it circular
-  more_info: |
-    <section class="profile-contact" aria-labelledby="profile-contact-heading">
-      <h2 id="profile-contact-heading" class="profile-sidebar-heading"><i class="fa-solid fa-envelope" aria-hidden="true"></i> CONTACT</h2>
-      <p class="profile-email"><a href="mailto:yin-ren217@g.ecc.u-tokyo.ac.jp">yin-ren217 [at] g.ecc.u-tokyo.ac.jp</a></p>
-    </section>
-
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: false # profile links are shown below the name
-
+selected_papers: true
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
-
-latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: true
+  limit: 4
 ---
 
-## About Me
+I'm Ren Yin, an undergraduate in Information and Communication Engineering at the **University of Tokyo**. I work with [Prof. Koji Yatani](https://iis-lab.org/member/koji-yatani/) in the [Interactive Intelligent Systems Lab](https://iis-lab.org/).
 
-Hi! I am an undergraduate student at the University of Tokyo, interested in how machine learning systems can learn reliably from incomplete, noisy, and interaction-dependent feedback.
+**What can AI learn from a change of mind?** A person might say “I agree” because an argument convinced them, or because they felt pressure to go along with the group. I study how AI systems can learn from the way people form and revise judgments, and when they should preserve differences in what people value.
 
-I am currently a member of the [Interactive Intelligent Systems Lab](https://iis-lab.org/) at the University of Tokyo, advised by [Prof. Koji Yatani](https://iis-lab.org/member/koji-yatani/). Previously, I conducted research at RIKEN AIP with [Prof. Masashi Sugiyama](https://www.ms.k.u-tokyo.ac.jp/sugi/) and [Prof. Takashi Ishida](https://takashiishida.github.io/). During my exchange at Northeastern University, I also worked in [Prof. Jennifer Dy](https://mllabneu.github.io/)'s research group.
+My research spans **statistical machine learning, human–AI interaction, and AI alignment**. I trace [how ideas evolve in multi-agent discussions]({{ '/projects/multi-agent-discussion/' | relative_url }}) at UTokyo. My work at RIKEN AIP and SB Intuitions asks what we can infer from [answers experts rule out]({{ '/projects/scalable-oversight/' | relative_url }}) and [edits reviewers make]({{ '/projects/human-corrections/' | relative_url }}). At Preferred Networks, I study [how reliably language models judge responses]({{ '/projects/llm-evaluation/' | relative_url }}) and how feedback can guide post-training.
 
-My research interests lie at the intersection of trustworthy machine learning and human–AI interaction. As foundation models become increasingly capable, I believe understanding how humans provide feedback and interact with AI systems will remain essential. I am particularly interested in combining insights from HCI with statistical machine learning to understand how feedback is generated through interaction and how AI systems can learn reliably from it.
-
-<!-- research-section -->
-
-## Research Interests
-
-**My research aims to develop reliable AI systems that can learn from imperfect human feedback.** I am particularly interested in how feedback is generated through human–AI interaction, what can be learned from it, and how reliable supervision can be scaled. My research focuses on three connected directions:
-
-- **Learning from Imperfect Feedback:** Human supervision is often incomplete, noisy, or selectively observed. My **ICLR 2026** paper develops statistically principled estimators for scalable oversight under partitioned human supervision. In a separate **manuscript under review**, I explore how human corrections can serve as supervision in human-in-the-loop data curation.
-
-- **Interaction and Feedback Generation:** Feedback is shaped by the interactions through which it is generated. I study how multi agent LLM interactions affect diversity and convergence, particularly when consensus emerges before complementary information has been fully explored. This research is ongoing at the University of Tokyo.
-
-- **Scaling Reliable Feedback:** As AI systems become increasingly capable, obtaining reliable evaluation signals for LLM alignment becomes increasingly challenging. I am interested in model mediated evaluation and how uncertainty in AI generated feedback affects learning and post training. My ongoing work explores these challenges (*manuscript in preparation*).
-
-I'm always happy to discuss research or answer questions. Feel free to reach out!
+I previously worked with [Prof. Masashi Sugiyama](https://www.ms.k.u-tokyo.ac.jp/sugi/) and [Prof. Takashi Ishida](https://takashiishida.github.io/) at RIKEN AIP, and with [Prof. Jennifer Dy](https://mllabneu.github.io/) during my exchange at Northeastern University.

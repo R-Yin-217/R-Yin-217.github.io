@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Projects
+description: How do judgments change during a conversation? What can we infer from partial feedback? How should AI systems learn from disagreement?
 permalink: /projects/
 nav: true
 nav_order: 3
@@ -25,6 +26,9 @@ _styles: |
   .research-project-content {
     grid-column: 2;
     min-width: 0;
+  }
+  .research-project:not(.has-image) .research-project-content {
+    grid-column: 1 / -1;
   }
   .research-project-image {
     display: block;

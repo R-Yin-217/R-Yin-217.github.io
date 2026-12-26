@@ -23,7 +23,7 @@ resources:
 
 [ASHG 2025 Complete Abstracts (PDF)]({{ page.resources[0].url }})
 
-### 1. Two-Stage Omics Model Matches Clinical-Based Prediction of COPD Exacerbations
+<h3 id="omics">1. Two-Stage Omics Model Matches Clinical-Based Prediction of COPD Exacerbations</h3>
 
 Mapopa Chipofya, Eyob Gebeyaw, Jose Santos Cabrera, **Ren Yin**, Woojoo Na, Fatemeh Tohidian, Davin Hill, Jennifer Dy, Adel Boueiz\*, Peter J. Castaldi\*, Enrico Maiorino\*, for the COPDGene Investigators.
 
@@ -31,7 +31,7 @@ Poster Board **4112W**. Poster presented at the **ASHG 2025 Annual Meeting**, Th
 
 [Read abstract (PDF, pages 3409–3410)]({{ page.resources[0].url }}#page=3409)
 
-### 2. Alpha-1 antitrypsin genotype modifies proteomic associations with local histogram emphysema phenotypes
+<h3 id="emphysema">2. Alpha-1 antitrypsin genotype modifies proteomic associations with local histogram emphysema phenotypes</h3>
 
 Eyob Gebeyaw, Mapopa Chipofya, Jose Santos Cabrera, **Ren Yin**, Woojoo Na, Fatemeh Tohidian, Davin Hill, Julian Hecker, Raúl San José Estépar, James Ross, Jennifer Dy, Enrico Maiorino, Peter J. Castaldi\*, Adel Boueiz\*, for the COPDGene Investigators.
 
